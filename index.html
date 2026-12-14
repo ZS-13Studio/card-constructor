@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Конструктор открыток</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&family=Unbounded:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: #1a1a2e;
+  color: #e8e8f0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== ШАПКА ===== */
+.app-header {
+  text-align: center;
+  padding: 40px 20px 20px;
+  background: linear-gradient(180deg, #2a1a4a 0%, #1a1a2e 100%);
+}
+.app-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #ffd700;
+  margin-bottom: 8px;
+}
+.app-subtitle {
+  color: #a8b0d0;
+  font-style: italic;
+}
+
+/* ===== ОСНОВНОЙ БЛОК ===== */
+.app-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+}
+
+/* ===== ПАНЕЛИ ===== */
+.panel {
+  background: #24243e;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.panel h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin-bottom: 16px;
+}
+
+/* ===== ФОРМА ===== */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.9rem;
+  color: #c0c0d0;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #1a1a2e;
+  border: 1px solid #3a3a5e;
+  border-radius: 8px;
+  color: #f0f0fa;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+.field input[type="text"]:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #c0a0ff;
+  box-shadow: 0 0 0 2px rgba(192, 160, 255, 0.2);
+}
+
+.field-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.field-checkbox input[type="checkbox"] {
+  width: 18px; height: 18px;
+  cursor: pointer;
+}
+
+/* ===== ТЕМЫ ===== */
+.themes-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.theme-option { position: relative; }
+.theme-option input {
+  position: absolute; opacity: 0; pointer-events: none;
+}
+.theme-option label {
+  display: block;
+  padding: 10px 12px;
+  background: #1a1a2e;
+  border: 2px solid #3a3a5e;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.theme-option input:checked + label {
+  border-color: #c0a0ff;
+  background: #2a2a4e;
+  color: #c0a0ff;
+  font-weight: 600;
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gallery-option { position: relative; }
+.gallery-option input {
+  position: absolute; opacity: 0; pointer-events: none;
+}
+.gallery-option label {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  background: #1a1a2e;
+}
+.gallery-option label img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-option input:checked + label {
+  border-color: #c0a0ff;
+  box-shadow: 0 0 0 3px rgba(192, 160, 255, 0.3);
+}
+
+/* ===== ПРЕВЬЮ ===== */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+}
+.preview-container {
+  flex: 1;
+  min-height: 550px;
+  background: #0a0a1a;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.card-preview {
+  width: 100%; height: 100%;
+  min-height: 550px;
+  padding: 40px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-preview .preview-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: 0;
+}
+.card-preview .preview-content {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 26, 0.75);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 36px 30px;
+  max-width: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.card-preview h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.card-preview p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-top: 10px;
+  white-space: pre-line;
+}
+.card-preview .music-icon {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 1.6rem;
+}
+
+/* ===== КНОПКИ ===== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.action-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 18px;
+  background: #3a3a5e;
+  color: #f0f0fa;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.action-btn:hover {
+  background: #4a4a6e;
+  transform: translateY(-2px);
+}
+.action-btn.primary {
+  background: linear-gradient(135deg, #c0a0ff, #ffd700);
+  color: #1a1a2e;
+}
+.action-btn.primary:hover {
+  background: linear-gradient(135deg, #d0b0ff, #ffe040);
+}
+
+/* ===== ТОСТ (уведомление) ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #2a2a4e;
+  color: #f0f0fa;
+  padding: 14px 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  border: 1px solid #c0a0ff;
+  font-weight: 500;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ===== МОБИЛКА ===== */
+@media (max-width: 900px) {
+  .app-main { grid-template-columns: 1fr; }
+  .preview-container { min-height: 400px; }
+  .card-preview { min-height: 400px; padding: 24px 16px; }
+  .gallery-list { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 500px) {
+  .gallery-list { grid-template-columns: repeat(3, 1fr); }
+  .themes-list { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+  .action-btn { width: 100%; }
+  .card-preview .preview-content { padding: 24px 18px; }
+  .card-preview h3 { font-size: 1.4rem; }
+  .card-preview p { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>🎄 Конструктор открыток</h1>
+  <p class="app-subtitle">Собери свою — и отправь близким</p>
+</header>
+
+<main class="app-main">
+
+  <!-- ЛЕВАЯ ПАНЕЛЬ: ФОРМА -->
+  <section class="panel form-panel">
+    <h2>Настройки</h2>
+
+    <div class="field">
+      <label for="inp-name">👤 Кому</label>
+      <input type="text" id="inp-name" placeholder="Ирина" maxlength="40">
+    </div>
+
+    <div class="field">
+      <label for="inp-text">✍️ Поздравление</label>
+      <textarea id="inp-text" rows="4" maxlength="400" placeholder="Пусть этот год принесёт..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>🎨 Стиль</label>
+      <div id="themes-list" class="themes-list"></div>
+    </div>
+
+    <div class="field">
+      <label>🖼 Картинка на фоне</label>
+      <div id="gallery-list" class="gallery-list"></div>
+    </div>
+
+    <div class="field field-checkbox">
+      <label>
+        <input type="checkbox" id="inp-music" checked>
+        <span>🎵 Включить музыку</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ: ПРЕВЬЮ -->
+  <section class="panel preview-panel">
+    <h2>Превью</h2>
+    <div id="preview" class="preview-container"></div>
+    <div class="actions">
+      <button id="btn-download" class="action-btn primary">📥 Скачать HTML</button>
+      <button id="btn-link" class="action-btn">🔗 Скопировать ссылку</button>
+      <button id="btn-code" class="action-btn">📋 Скопировать код</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   КОНФИГУРАЦИЯ
+   ============================================================ */
+const CONFIG = {
+  themes: [
+    {
+      id: 'winter-tale',
+      name: 'Зимняя сказка',
+      colors: {
+        bg: '#0a0a1a', card: '#12142a', text: '#f0f0fa',
+        textSoft: '#a8b0d0', accent: '#c0a0ff',
+        border: 'rgba(200,200,255,0.12)',
+        goldGrad: 'linear-gradient(135deg, #ffd700, #c0a0ff, #ffd700)'
+      },
+      fonts: { heading: "'Cormorant Garamond', serif", body: "'Manrope', sans-serif" }
+    },
+    {
+      id: 'classic',
+      name: 'Классика',
+      colors: {
+        bg: '#fdf6ec', card: '#ffffff', text: '#2a1a10',
+        textSoft: '#6b5340', accent: '#a8231a',
+        border: 'rgba(42,26,16,0.12)',
+        goldGrad: 'linear-gradient(135deg, #b8860b, #f4d35e, #b8860b)'
+      },
+      fonts: { heading: "'Cormorant Garamond', serif", body: "'Manrope', sans-serif" }
+    },
+    {
+      id: 'neon',
+      name: 'Неон',
+      colors: {
+        bg: '#05050a', card: '#0f0f1e', text: '#ffffff',
+        textSoft: '#b0b0d0', accent: '#ff00ff',
+        border: 'rgba(255,0,255,0.3)',
+        goldGrad: 'linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff)'
+      },
+      fonts: { heading: "'Unbounded', sans-serif", body: "'Manrope', sans-serif" }
+    },
+    {
+      id: 'retro',
+      name: 'Ретро',
+      colors: {
+        bg: '#f4e8d0', card: '#fff9ed', text: '#3d2414',
+        textSoft: '#7a5a3a', accent: '#8b4513',
+        border: 'rgba(61,36,20,0.15)',
+        goldGrad: 'linear-gradient(135deg, #8b4513, #d4a574, #8b4513)'
+      },
+      fonts: { heading: "'Playfair Display', serif", body: "'Manrope', sans-serif" }
+    }
+  ],
+
+  gallery: [
+    { id: 'forest', src: 'img/forest.jpeg', label: 'Зимний лес' },
+    { id: 'snowman', src: 'img/snowman.jpeg', label: 'Снеговик' },
+    { id: 'house', src: 'img/house.jpeg', label: 'Сказочный домик' }
+  ],
+
+  defaults: {
+    name: 'Дорогой друг',
+    text: 'Пусть этот год принесёт тепло, уют и много поводов для радости. Пусть рядом будут близкие, а каждый день — маленькое чудо. 🎄',
+    theme: 'winter-tale',
+    image: 'forest',
+    music: true
+  }
+};
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function getFormValues() {
+  return {
+    name: document.getElementById('inp-name').value.trim() || CONFIG.defaults.name,
+    text: document.getElementById('inp-text').value.trim() || CONFIG.defaults.text,
+    themeId: document.querySelector('input[name="theme"]:checked').value,
+    imageId: document.querySelector('input[name="image"]:checked').value,
+    music: document.getElementById('inp-music').checked
+  };
+}
+
+/* ============================================================
+   ПРЕВЬЮ
+   ============================================================ */
+function updatePreview() {
+  const { name, text, themeId, imageId, music } = getFormValues();
+  const theme = CONFIG.themes.find(t => t.id === themeId);
+  const image = CONFIG.gallery.find(i => i.id === imageId);
+
+  const preview = document.getElementById('preview');
+  preview.style.background = theme.colors.bg;
+
+  preview.innerHTML = `
+    <div class="card-preview" style="color:${theme.colors.text}; font-family:${theme.fonts.body}">
+      <img class="preview-bg" src="${image.src}" alt="${image.label}" onerror="this.style.display='none'">
+      <div class="preview-content">
+        <h3 style="color:${theme.colors.accent}; font-family:${theme.fonts.heading}">
+          С Новым годом,<br>${escapeHtml(name)}!
+        </h3>
+        <p>${escapeHtml(text).replace(/\n/g, '<br>')}</p>
+        ${music ? '<span class="music-icon">🎵</span>' : ''}
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+/* ============================================================
+   ГЕНЕРАТОР ФИНАЛЬНОГО HTML
+   ============================================================ */
+function generateHTML() {
+  const { name, text, themeId, imageId, music } = getFormValues();
+  const theme = CONFIG.themes.find(t => t.id === themeId);
+  const image = CONFIG.gallery.find(i => i.id === imageId);
+  const imageUrl = new URL(image.src, window.location.href).href;
+
+  const musicScript = music ? `
+<script>
+(function(){
+  let audioCtx = null, playing = false, timeouts = [];
+  const NOTE = {'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392,'A4':440,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'A5':880};
+  const MELODY = [
+    ['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['F4',0.35],['G4',0.7],
+    ['G4',0.35],['E4',0.35],['E4',0.35],['D4',0.35],['C4',0.9],
+    ['D4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['G4',0.35],['A4',0.7],
+    ['A4',0.35],['G4',0.35],['F4',0.35],['E4',0.35],['D4',0.9],
+    ['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['F4',0.35],['G4',0.7],
+    ['G4',0.35],['E4',0.35],['E4',0.35],['D4',0.35],['C4',0.9],
+    ['D4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['G4',0.35],['A4',0.7],
+    ['A4',0.35],['G4',0.35],['F4',0.35],['E4',0.35],['D4',0.9],
+    ['C4',1.3]
+  ];
+  function playNote(freq, dur, start){
+    if(!audioCtx) return;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(0.16, start + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(start); osc.stop(start + dur);
+  }
+  function playMelody(){
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    timeouts.forEach(t => clearTimeout(t)); timeouts = [];
+    const now = audioCtx.currentTime + 0.1;
+    let t = 0;
+    MELODY.forEach(([n, d]) => { playNote(NOTE[n], d * 0.92, now + t); t += d; });
+    timeouts.push(setTimeout(() => { if(playing) playMelody(); }, t * 1000 + 900));
+  }
+  const btn = document.getElementById('music-btn');
+  btn.addEventListener('click', () => {
+    playing = !playing;
+    btn.textContent = playing ? '🔊' : '🔇';
+    if(playing) playMelody();
+    else { timeouts.forEach(t => clearTimeout(t)); if(audioCtx) audioCtx.suspend(); }
+  });
+})();
+<\/script>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, ${escapeHtml(name)}!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&family=Unbounded:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: ${theme.fonts.body};
+  background: ${theme.colors.bg};
+  color: ${theme.colors.text};
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.7;
+}
+.card {
+  max-width: 700px;
+  width: 100%;
+  background: ${theme.colors.card};
+  border-radius: 24px;
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  border: 1px solid ${theme.colors.border};
+  position: relative;
+  overflow: hidden;
+}
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  z-index: 0;
+}
+.card-content { position: relative; z-index: 1; }
+h1 {
+  font-family: ${theme.fonts.heading};
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: ${theme.colors.accent};
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+p {
+  font-size: 1.15rem;
+  color: ${theme.colors.text};
+  white-space: pre-line;
+  margin-bottom: 24px;
+}
+.ornament {
+  font-size: 1.4rem;
+  letter-spacing: 0.6em;
+  color: ${theme.colors.accent};
+  margin-bottom: 16px;
+}
+.signature {
+  font-family: ${theme.fonts.heading};
+  font-size: 1.2rem;
+  color: ${theme.colors.accent};
+  margin-top: 24px;
+}
+#music-btn {
+  position: fixed;
+  top: 20px; right: 20px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 1px solid ${theme.colors.border};
+  background: ${theme.colors.card};
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  z-index: 10;
+  transition: transform 0.2s;
+}
+#music-btn:hover { transform: scale(1.1); }
+@media (max-width: 600px) {
+  .card { padding: 32px 20px; }
+  p { font-size: 1.05rem; }
+}
+</style>
+</head>
+<body>
+<button id="music-btn" title="Музыка">🔇</button>
+<div class="card">
+  <img class="card-bg" src="${imageUrl}" alt="" onerror="this.style.display='none'">
+  <div class="card-content">
+    <div class="ornament">❄ ✦ ❄</div>
+    <h1>С Новым годом,<br>${escapeHtml(name)}!</h1>
+    <p>${escapeHtml(text)}</p>
+    <div class="signature">🎅 Дед Мороз и Снегурочка</div>
+  </div>
+</div>
+${musicScript}
+</body>
+</html>`;
+}
+
+/* ============================================================
+   ЭКСПОРТ
+   ============================================================ */
+function downloadHTML() {
+  const html = generateHTML();
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const safeName = getFormValues().name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '-').toLowerCase();
+  a.download = `открытка-${safeName}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✅ Файл скачан!');
+}
+
+function copyLink() {
+  const { name, text, themeId, imageId, music } = getFormValues();
+  const params = new URLSearchParams({
+    name, text, theme: themeId, image: imageId, music: music ? '1' : '0'
+  });
+  const url = `${window.location.origin}${window.location.pathname}?${params}`;
+  navigator.clipboard.writeText(url).then(() => {
+    showToast('🔗 Ссылка скопирована!');
+  }).catch(() => {
+    showToast('⚠️ Не удалось скопировать. Скопируйте вручную: ' + url);
+  });
+}
+
+function copyCode() {
+  const html = generateHTML();
+  navigator.clipboard.writeText(html).then(() => {
+    showToast('📋 HTML-код скопирован!');
+  }).catch(() => {
+    showToast('⚠️ Не удалось скопировать код');
+  });
+}
+
+/* ============================================================
+   ЗАГРУЗКА ИЗ URL
+   ============================================================ */
+function loadFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('name')) document.getElementById('inp-name').value = params.get('name');
+  if (params.has('text')) document.getElementById('inp-text').value = params.get('text');
+  if (params.has('theme')) {
+    const el = document.querySelector(`input[name="theme"][value="${params.get('theme')}"]`);
+    if (el) el.checked = true;
+  }
+  if (params.has('image')) {
+    const el = document.querySelector(`input[name="image"][value="${params.get('image')}"]`);
+    if (el) el.checked = true;
+  }
+  if (params.has('music')) {
+    document.getElementById('inp-music').checked = params.get('music') === '1';
+  }
+}
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+function init() {
+  // 1. Заполняем дефолтные значения
+  document.getElementById('inp-name').value = CONFIG.defaults.name;
+  document.getElementById('inp-text').value = CONFIG.defaults.text;
+  document.getElementById('inp-music').checked = CONFIG.defaults.music;
+
+  // 2. Рендерим темы
+  const themesList = document.getElementById('themes-list');
+  CONFIG.themes.forEach(theme => {
+    const div = document.createElement('div');
+    div.className = 'theme-option';
+    div.innerHTML = `
+      <input type="radio" name="theme" id="theme-${theme.id}" value="${theme.id}"
+        ${theme.id === CONFIG.defaults.theme ? 'checked' : ''}>
+      <label for="theme-${theme.id}">${theme.name}</label>
+    `;
+    themesList.appendChild(div);
+  });
+
+  // 3. Рендерим галерею
+  const galleryList = document.getElementById('gallery-list');
+  CONFIG.gallery.forEach(image => {
+    const div = document.createElement('div');
+    div.className = 'gallery-option';
+    div.innerHTML = `
+      <input type="radio" name="image" id="image-${image.id}" value="${image.id}"
+        ${image.id === CONFIG.defaults.image ? 'checked' : ''}>
+      <label for="image-${image.id}">
+        <img src="${image.src}" alt="${image.label}" onerror="this.parentElement.style.background='#3a3a5e'; this.style.display='none'">
+      </label>
+    `;
+    galleryList.appendChild(div);
+  });
+
+  // 4. Читаем URL-параметры (если есть)
+  loadFromURL();
+
+  // 5. Слушатели — обновляют превью
+  document.getElementById('inp-name').addEventListener('input', updatePreview);
+  document.getElementById('inp-text').addEventListener('input', updatePreview);
+  document.getElementById('inp-music').addEventListener('change', updatePreview);
+  document.querySelectorAll('input[name="theme"]').forEach(el => {
+    el.addEventListener('change', updatePreview);
+  });
+  document.querySelectorAll('input[name="image"]').forEach(el => {
+    el.addEventListener('change', updatePreview);
+  });
+
+  // 6. Кнопки экспорта
+  document.getElementById('btn-download').addEventListener('click', downloadHTML);
+  document.getElementById('btn-link').addEventListener('click', copyLink);
+  document.getElementById('btn-code').addEventListener('click', copyCode);
+
+  // 7. Первый рендер
+  updatePreview();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
