@@ -20,7 +20,7 @@ body {
 
 .app-header {
   text-align: center;
-  padding: 40px 20px 20px;
+  padding: 36px 20px 20px;
   background: linear-gradient(180deg, #2a1a4a 0%, #1a1a2e 100%);
 }
 .app-header h1 {
@@ -41,6 +41,7 @@ body {
   display: grid;
   grid-template-columns: 420px 1fr;
   gap: 24px;
+  align-items: start;
 }
 
 .panel {
@@ -95,7 +96,6 @@ body {
   cursor: pointer;
 }
 
-/* Слайдеры */
 .slider-row {
   display: flex;
   align-items: center;
@@ -117,7 +117,7 @@ body {
 .reset-btn {
   width: 100%;
   padding: 10px;
-  margin-top: 10px;
+  margin-top: 4px;
   background: #3a3a5e;
   color: #f0f0fa;
   border: 1px solid #5a5a8e;
@@ -131,7 +131,34 @@ body {
   border-color: #c0a0ff;
 }
 
-/* Темы */
+.layout-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.layout-option { position: relative; }
+.layout-option input {
+  position: absolute; opacity: 0; pointer-events: none;
+}
+.layout-option label {
+  display: block;
+  padding: 10px 8px;
+  background: #1a1a2e;
+  border: 2px solid #3a3a5e;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.layout-option input:checked + label {
+  border-color: #c0a0ff;
+  background: #2a2a4e;
+  color: #c0a0ff;
+  font-weight: 600;
+}
+
 .themes-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -159,12 +186,11 @@ body {
   font-weight: 600;
 }
 
-/* Галерея с прокруткой */
 .gallery-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  max-height: 260px;
+  max-height: 240px;
   overflow-y: auto;
   padding-right: 6px;
 }
@@ -176,7 +202,7 @@ body {
 }
 .gallery-option label {
   display: block;
-  aspect-ratio: 1;
+  aspect-ratio: 9 / 16;
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
@@ -194,102 +220,128 @@ body {
   box-shadow: 0 0 0 3px rgba(192, 160, 255, 0.3);
 }
 
-/* Превью */
+/* ===== ПРЕВЬЮ ===== */
 .preview-panel {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
-.preview-container {
-  flex: 1;
-  min-height: 550px;
-  background: #0a0a1a;
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-  margin-bottom: 16px;
-  user-select: none;
+.preview-panel > h2,
+.preview-panel > .actions {
+  width: 100%;
 }
 
-.card-preview {
-  width: 100%; height: 100%;
-  min-height: 550px;
-  position: relative;
-  overflow: hidden;
+.preview-container {
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
+  margin-bottom: 16px;
 }
-.card-preview .preview-bg {
+
+.postcard-card {
+  width: var(--card-width, 320px);
+  max-width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  transition: width 0.15s ease;
+}
+
+.postcard-image-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #0a0a1a;
+  touch-action: none;
+}
+
+.preview-bg {
   position: absolute;
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
   z-index: 0;
-  transition: opacity 0.2s;
   pointer-events: none;
 }
-.card-preview .bg-darken {
+.bg-darken {
   position: absolute;
   inset: 0;
   background: #000;
   z-index: 1;
-  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
   pointer-events: none;
 }
 
-/* Перетаскиваемый блок контента */
-.preview-content {
+/* Блок поверх картинки */
+.preview-content-overlay {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  z-index: 2;
-  border-radius: 20px;
-  padding: 30px 26px;
-  max-width: 85%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 3;
+  width: min(84%, 270px);
+  border-radius: 16px;
+  padding: 18px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   cursor: grab;
   text-align: center;
-  transition: box-shadow 0.2s;
   touch-action: none;
+  overflow-wrap: break-word;
 }
-.preview-content:hover {
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-}
-.preview-content.dragging {
+.preview-content-overlay.dragging {
   cursor: grabbing;
-  transition: none;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
 }
 .drag-hint {
   position: absolute;
-  top: -28px;
+  top: -24px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: #c0a0ff;
   background: rgba(10, 10, 26, 0.85);
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 8px;
   white-space: nowrap;
-  opacity: 0.8;
   pointer-events: none;
 }
 
-.card-preview h3 {
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-  margin-bottom: 14px;
-  line-height: 1.2;
+/* Блок под картинкой */
+.preview-content-below {
+  width: 100%;
+  padding: 18px 16px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  overflow-wrap: break-word;
 }
-.card-preview p {
-  font-size: 1rem;
-  line-height: 1.65;
-  margin-top: 8px;
+
+.preview-title {
+  font-size: calc(1.25rem * var(--font-scale, 1));
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+.preview-text {
+  font-size: calc(0.9rem * var(--font-scale, 1));
+  line-height: 1.55;
   white-space: pre-line;
 }
-.card-preview .music-icon {
+.preview-signature {
+  font-size: calc(0.9rem * var(--font-scale, 1));
+  margin-top: 10px;
+}
+.preview-music {
   display: inline-block;
-  margin-top: 14px;
-  font-size: 1.5rem;
+  margin-top: 8px;
+  font-size: 1.2rem;
 }
 
 /* Кнопки экспорта */
@@ -300,21 +352,21 @@ body {
 }
 .action-btn {
   flex: 1;
-  min-width: 140px;
-  padding: 12px 18px;
+  min-width: 130px;
+  padding: 11px 14px;
   background: #3a3a5e;
   color: #f0f0fa;
   border: none;
   border-radius: 10px;
   font-family: 'Manrope', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 .action-btn:hover {
   background: #4a4a6e;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .action-btn.primary {
   background: linear-gradient(135deg, #c0a0ff, #ffd700);
@@ -323,8 +375,13 @@ body {
 .action-btn.primary:hover {
   background: linear-gradient(135deg, #d0b0ff, #ffe040);
 }
+.action-btn.small {
+  flex: 1 1 100%;
+  background: #2e2e4e;
+  border: 1px solid #4a4a7e;
+  font-size: 0.82rem;
+}
 
-/* Тост */
 .toast {
   position: fixed;
   bottom: 30px;
@@ -348,15 +405,18 @@ body {
 }
 
 @media (max-width: 900px) {
-  .app-main { grid-template-columns: 1fr; }
-  .preview-container { min-height: 450px; }
-  .card-preview { min-height: 450px; }
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 16px;
+  }
+  .panel { padding: 18px 16px; }
 }
-@media (max-width: 500px) {
-  .themes-list { grid-template-columns: 1fr; }
+
+@media (max-width: 480px) {
   .actions { flex-direction: column; }
   .action-btn { width: 100%; }
-  .preview-content { padding: 20px 16px; max-width: 92%; }
+  .layout-list { grid-template-columns: 1fr 1fr; }
 }
 </style>
 </head>
@@ -369,7 +429,6 @@ body {
 
 <main class="app-main">
 
-  <!-- ЛЕВАЯ ПАНЕЛЬ: ФОРМА -->
   <section class="panel form-panel">
     <h2>Настройки</h2>
 
@@ -380,7 +439,37 @@ body {
 
     <div class="field">
       <label for="inp-text">✍️ Поздравление</label>
-      <textarea id="inp-text" rows="4" maxlength="400"></textarea>
+      <textarea id="inp-text" rows="3" maxlength="400"></textarea>
+    </div>
+
+    <div class="field">
+      <label>📍 Расположение текста</label>
+      <div class="layout-list">
+        <div class="layout-option">
+          <input type="radio" name="layout" id="layout-below" value="below" checked>
+          <label for="layout-below">Под картинкой<br><small>(виден весь рисунок)</small></label>
+        </div>
+        <div class="layout-option">
+          <input type="radio" name="layout" id="layout-overlay" value="overlay">
+          <label for="layout-overlay">Поверх картинки<br><small>(перетаскивать)</small></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="slider-row">
+        <label for="inp-card-size">📐 Размер на странице</label>
+        <span class="value" id="val-card-size">320px</span>
+      </div>
+      <input type="range" id="inp-card-size" min="240" max="440" value="320" step="10">
+    </div>
+
+    <div class="field">
+      <div class="slider-row">
+        <label for="inp-font-scale">🔤 Размер текста</label>
+        <span class="value" id="val-font-scale">100%</span>
+      </div>
+      <input type="range" id="inp-font-scale" min="80" max="130" value="100" step="5">
     </div>
 
     <div class="field">
@@ -395,7 +484,7 @@ body {
 
     <div class="field">
       <div class="slider-row">
-        <label for="inp-darken">🌑 Затемнение фона</label>
+        <label for="inp-darken">🌑 Затемнение картинки</label>
         <span class="value" id="val-darken">0%</span>
       </div>
       <input type="range" id="inp-darken" min="0" max="80" value="0" step="1">
@@ -404,12 +493,20 @@ body {
     <div class="field">
       <div class="slider-row">
         <label for="inp-opacity">👻 Прозрачность блока</label>
-        <span class="value" id="val-opacity">75%</span>
+        <span class="value" id="val-opacity">85%</span>
       </div>
-      <input type="range" id="inp-opacity" min="0" max="100" value="75" step="1">
+      <input type="range" id="inp-opacity" min="0" max="100" value="85" step="1">
     </div>
 
     <div class="field">
+      <div class="slider-row">
+        <label for="inp-snow">❄️ Снежинки</label>
+        <span class="value" id="val-snow">60%</span>
+      </div>
+      <input type="range" id="inp-snow" min="0" max="100" value="60" step="5">
+    </div>
+
+    <div class="field" id="reset-pos-wrap" style="display:none;">
       <button class="reset-btn" id="btn-reset-pos">↩️ Сбросить позицию блока</button>
     </div>
 
@@ -421,12 +518,13 @@ body {
     </div>
   </section>
 
-  <!-- ПРАВАЯ ПАНЕЛЬ: ПРЕВЬЮ -->
   <section class="panel preview-panel">
-    <h2>Превью <span style="font-size:0.75rem;color:#a8b0d0;font-weight:400;">(блок можно перетаскивать)</span></h2>
+    <h2>Превью</h2>
     <div id="preview" class="preview-container"></div>
     <div class="actions">
-      <button id="btn-download" class="action-btn primary">📥 Скачать HTML</button>
+      <button id="btn-jpg" class="action-btn primary">📥 Скачать JPG</button>
+      <button id="btn-jpg-bg" class="action-btn small">🖼 Скачать только фон (JPG)</button>
+      <button id="btn-download" class="action-btn">📥 Скачать HTML</button>
       <button id="btn-link" class="action-btn">🔗 Скопировать ссылку</button>
       <button id="btn-code" class="action-btn">📋 Скопировать код</button>
     </div>
@@ -437,9 +535,6 @@ body {
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============================================================
-   КОНФИГУРАЦИЯ
-   ============================================================ */
 const CONFIG = {
   themes: [
     {
@@ -448,8 +543,7 @@ const CONFIG = {
       colors: {
         bg: '#0a0a1a', card: '#12142a', text: '#f0f0fa',
         textSoft: '#a8b0d0', accent: '#c0a0ff',
-        border: 'rgba(200,200,255,0.12)',
-        goldGrad: 'linear-gradient(135deg, #ffd700, #c0a0ff, #ffd700)'
+        border: 'rgba(200,200,255,0.12)'
       },
       fonts: { heading: "'Cormorant Garamond', serif", body: "'Manrope', sans-serif" }
     },
@@ -459,8 +553,7 @@ const CONFIG = {
       colors: {
         bg: '#fdf6ec', card: '#ffffff', text: '#2a1a10',
         textSoft: '#6b5340', accent: '#a8231a',
-        border: 'rgba(42,26,16,0.12)',
-        goldGrad: 'linear-gradient(135deg, #b8860b, #f4d35e, #b8860b)'
+        border: 'rgba(42,26,16,0.12)'
       },
       fonts: { heading: "'Cormorant Garamond', serif", body: "'Manrope', sans-serif" }
     },
@@ -470,8 +563,7 @@ const CONFIG = {
       colors: {
         bg: '#05050a', card: '#0f0f1e', text: '#ffffff',
         textSoft: '#b0b0d0', accent: '#ff00ff',
-        border: 'rgba(255,0,255,0.3)',
-        goldGrad: 'linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff)'
+        border: 'rgba(255,0,255,0.3)'
       },
       fonts: { heading: "'Unbounded', sans-serif", body: "'Manrope', sans-serif" }
     },
@@ -481,14 +573,12 @@ const CONFIG = {
       colors: {
         bg: '#f4e8d0', card: '#fff9ed', text: '#3d2414',
         textSoft: '#7a5a3a', accent: '#8b4513',
-        border: 'rgba(61,36,20,0.15)',
-        goldGrad: 'linear-gradient(135deg, #8b4513, #d4a574, #8b4513)'
+        border: 'rgba(61,36,20,0.15)'
       },
       fonts: { heading: "'Playfair Display', serif", body: "'Manrope', sans-serif" }
     }
   ],
 
-  // Старые 3 картинки (если они лежат в img/)
   gallery: [
     { id: 'forest', src: 'img/forest.jpeg', label: 'Зимний лес' },
     { id: 'snowman', src: 'img/snowman.jpeg', label: 'Снеговик' },
@@ -501,16 +591,17 @@ const CONFIG = {
     theme: 'winter-tale',
     image: 'new-year-1',
     music: true,
-    darken: 0,       // затемнение картинки, %
-    opacity: 75,     // прозрачность блока, %
-    posX: 50,        // позиция блока по X (%), центр = 50
-    posY: 50         // позиция блока по Y (%), центр = 50
+    darken: 0,
+    opacity: 85,
+    snow: 60,
+    cardSize: 320,
+    fontScale: 100,
+    layout: 'below',
+    posX: 50,
+    posY: 50
   }
 };
 
-/* ============================================================
-   УТИЛИТЫ
-   ============================================================ */
 function showToast(message) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
@@ -525,154 +616,637 @@ function escapeHtml(str) {
   }[ch]));
 }
 
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 function getFormValues() {
   return {
     name: document.getElementById('inp-name').value.trim() || CONFIG.defaults.name,
     text: document.getElementById('inp-text').value.trim() || CONFIG.defaults.text,
     themeId: document.querySelector('input[name="theme"]:checked').value,
     imageId: document.querySelector('input[name="image"]:checked').value,
+    layout: document.querySelector('input[name="layout"]:checked').value,
     music: document.getElementById('inp-music').checked,
     darken: parseInt(document.getElementById('inp-darken').value, 10),
     opacity: parseInt(document.getElementById('inp-opacity').value, 10),
-    posX: CONFIG.defaults.posX, // будем хранить в data-атрибутах
-    posY: CONFIG.defaults.posY
+    snow: parseInt(document.getElementById('inp-snow').value, 10),
+    cardSize: parseInt(document.getElementById('inp-card-size').value, 10),
+    fontScale: parseInt(document.getElementById('inp-font-scale').value, 10)
   };
 }
 
 /* ============================================================
-   ПРЕВЬЮ (обновление)
+   СНЕГ В ПРЕВЬЮ
+   ============================================================ */
+let snowAnimId = null;
+let snowParticles = [];
+
+function stopPreviewSnow() {
+  if (snowAnimId) {
+    cancelAnimationFrame(snowAnimId);
+    snowAnimId = null;
+  }
+  snowParticles = [];
+}
+
+function startPreviewSnow() {
+  stopPreviewSnow();
+  const canvas = document.querySelector('#preview .snow-canvas');
+  if (!canvas) return;
+  const intensity = parseInt(document.getElementById('inp-snow').value, 10) / 100;
+  if (intensity <= 0) return;
+
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const stage = canvas.parentElement;
+
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+
+  const count = Math.round(90 * intensity);
+  const w = stage.clientWidth || 300;
+  const h = stage.clientHeight || 500;
+
+  for (let i = 0; i < count; i++) {
+    snowParticles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + 0.6,
+      d: Math.random() * 0.8 + 0.35,
+      vx: (Math.random() - 0.5) * 0.35,
+      opacity: Math.random() * 0.55 + 0.35,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  let lastTime = performance.now();
+  function frame(now) {
+    const dt = Math.min(50, now - lastTime) / 16.67;
+    lastTime = now;
+    const cw = stage.clientWidth;
+    const ch = stage.clientHeight;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#ffffff';
+
+    snowParticles.forEach(p => {
+      p.y += p.d * dt;
+      p.x += p.vx * dt + Math.sin((now / 1000) * 0.8 + p.phase) * 0.25 * dt;
+      if (p.y > ch + 5) { p.y = -5; p.x = Math.random() * cw; }
+      if (p.x > cw + 5) p.x = -5;
+      if (p.x < -5) p.x = cw + 5;
+      ctx.globalAlpha = p.opacity;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    snowAnimId = requestAnimationFrame(frame);
+  }
+  snowAnimId = requestAnimationFrame(frame);
+}
+
+/* ============================================================
+   ПРЕВЬЮ
    ============================================================ */
 function updatePreview(keepPosition = true) {
-  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
+  stopPreviewSnow();
+
+  const { name, text, themeId, imageId, layout, music, darken, opacity, cardSize, fontScale } = getFormValues();
   const theme = CONFIG.themes.find(t => t.id === themeId);
   const image = CONFIG.gallery.find(i => i.id === imageId);
 
   const preview = document.getElementById('preview');
 
-  // Сохраняем текущую позицию блока, если она есть
-  let curX = CONFIG.defaults.posX, curY = CONFIG.defaults.posY;
-  const oldContent = preview.querySelector('.preview-content');
-  if (oldContent && keepPosition) {
-    curX = parseFloat(oldContent.dataset.x) || 50;
-    curY = parseFloat(oldContent.dataset.y) || 50;
+  let curX = CONFIG.defaults.posX;
+  let curY = CONFIG.defaults.posY;
+  const oldOverlay = preview.querySelector('.preview-content-overlay');
+  if (oldOverlay && keepPosition && layout === 'overlay') {
+    curX = parseFloat(oldOverlay.dataset.x) || 50;
+    curY = parseFloat(oldOverlay.dataset.y) || 50;
   }
 
-  const hexToRgba = (hex, alpha) => {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  };
-
   const contentBg = hexToRgba(theme.colors.card, opacity / 100);
+  document.getElementById('reset-pos-wrap').style.display = layout === 'overlay' ? 'block' : 'none';
 
-  preview.innerHTML = `
-    <div class="card-preview" style="color:${theme.colors.text}; font-family:${theme.fonts.body}">
-      <img class="preview-bg" src="${image ? image.src : ''}" alt="" onerror="this.style.display='none'">
-      <div class="bg-darken" style="opacity:${darken / 100}"></div>
-      <div class="preview-content"
-           data-x="${curX}" data-y="${curY}"
-           style="left:${curX}%; top:${curY}%; transform:translate(-50%, -50%);
-                  background:${contentBg};
-                  border-color:${theme.colors.border};
-                  backdrop-filter:blur(8px);">
-        <div class="drag-hint">✥ тащи меня</div>
-        <h3 style="color:${theme.colors.accent}; font-family:${theme.fonts.heading}">
-          С Новым годом,<br>${escapeHtml(name)}!
-        </h3>
-        <p>${escapeHtml(text).replace(/\n/g, '<br>')}</p>
-        ${music ? '<span class="music-icon">🎵</span>' : ''}
-      </div>
+  const contentHtml = `
+    <h3 class="preview-title" style="color:${theme.colors.accent}; font-family:${theme.fonts.heading}">
+      С Новым годом,<br>${escapeHtml(name)}!
+    </h3>
+    <div class="preview-text" style="color:${theme.colors.text}">
+      ${escapeHtml(text).replace(/\n/g, '<br>')}
     </div>
+    <div class="preview-signature" style="color:${theme.colors.accent}; font-family:${theme.fonts.heading}">
+      🎅 Дед Мороз и Снегурочка
+    </div>
+    ${music ? '<span class="preview-music">🎵</span>' : ''}
   `;
 
-  // Инициализируем перетаскивание для нового блока
-  initDrag();
+  let inner = '';
+
+  if (layout === 'overlay') {
+    inner = `
+      <div class="postcard-card" style="--card-width:${cardSize}px; --font-scale:${fontScale / 100};">
+        <div class="postcard-image-stage">
+          <img class="preview-bg" src="${image ? image.src : ''}" alt="" onerror="this.style.display='none'">
+          <div class="bg-darken" style="opacity:${darken / 100}"></div>
+          <canvas class="snow-canvas"></canvas>
+          <div class="preview-content-overlay"
+               data-x="${curX}" data-y="${curY}"
+               style="left:${curX}%; top:${curY}%;
+                      background:${contentBg};
+                      border-color:${theme.colors.border};
+                      font-family:${theme.fonts.body};
+                      backdrop-filter:blur(8px);">
+            <div class="drag-hint">✥ тащи меня</div>
+            ${contentHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    inner = `
+      <div class="postcard-card"
+           style="--card-width:${cardSize}px; --font-scale:${fontScale / 100};
+                  background:${theme.colors.card};
+                  border-color:${theme.colors.border};">
+        <div class="postcard-image-stage">
+          <img class="preview-bg" src="${image ? image.src : ''}" alt="" onerror="this.style.display='none'">
+          <div class="bg-darken" style="opacity:${darken / 100}"></div>
+          <canvas class="snow-canvas"></canvas>
+        </div>
+        <div class="preview-content-below"
+             style="background:${contentBg}; font-family:${theme.fonts.body}; border-top-color:${theme.colors.border};">
+          ${contentHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  preview.innerHTML = inner;
+  startPreviewSnow();
 }
 
 /* ============================================================
-   ПЕРЕТАСКИВАНИЕ
+   DRAG (overlay)
    ============================================================ */
-function initDrag() {
-  const el = document.querySelector('.preview-content');
-  if (!el) return;
+let draggingEl = null;
+let dragStartX = 0, dragStartY = 0;
+let dragStartPctX = 50, dragStartPctY = 50;
 
-  let dragging = false;
-  let startX = 0, startY = 0;
-  let startLeftPct = 50, startTopPct = 50;
+function clampPosition(el, xPct, yPct) {
+  const stage = el.closest('.postcard-image-stage');
+  if (!stage) return { x: xPct, y: yPct };
+  const sRect = stage.getBoundingClientRect();
+  const eRect = el.getBoundingClientRect();
 
-  const onStart = (e) => {
-    dragging = true;
-    el.classList.add('dragging');
-    const pt = e.touches ? e.touches[0] : e;
-    startX = pt.clientX;
-    startY = pt.clientY;
-    startLeftPct = parseFloat(el.dataset.x) || 50;
-    startTopPct = parseFloat(el.dataset.y) || 50;
+  const halfW = (eRect.width / 2 / sRect.width) * 100;
+  const halfH = (eRect.height / 2 / sRect.height) * 100;
+
+  const minX = Math.min(halfW + 2, 48);
+  const maxX = Math.max(98 - halfW, 52);
+  const minY = Math.min(halfH + 2, 48);
+  const maxY = Math.max(98 - halfH, 52);
+
+  return {
+    x: Math.max(minX, Math.min(maxX, xPct)),
+    y: Math.max(minY, Math.min(maxY, yPct))
   };
+}
 
-  const onMove = (e) => {
-    if (!dragging) return;
-    const pt = e.touches ? e.touches[0] : e;
-    const preview = document.getElementById('preview');
-    const rect = preview.getBoundingClientRect();
+function startDrag(clientX, clientY, el) {
+  draggingEl = el;
+  el.classList.add('dragging');
+  dragStartX = clientX;
+  dragStartY = clientY;
+  dragStartPctX = parseFloat(el.dataset.x) || 50;
+  dragStartPctY = parseFloat(el.dataset.y) || 50;
+}
 
-    const dxPct = ((pt.clientX - startX) / rect.width) * 100;
-    const dyPct = ((pt.clientY - startY) / rect.height) * 100;
+function moveDrag(clientX, clientY) {
+  if (!draggingEl) return;
+  const stage = draggingEl.closest('.postcard-image-stage');
+  if (!stage) return;
+  const rect = stage.getBoundingClientRect();
 
-    let newX = startLeftPct + dxPct;
-    let newY = startTopPct + dyPct;
+  const dxPct = ((clientX - dragStartX) / rect.width) * 100;
+  const dyPct = ((clientY - dragStartY) / rect.height) * 100;
 
-    // Ограничим в пределах 10..90%, чтобы блок не улетел за край
-    newX = Math.max(10, Math.min(90, newX));
-    newY = Math.max(10, Math.min(90, newY));
+  const clamped = clampPosition(
+    draggingEl,
+    dragStartPctX + dxPct,
+    dragStartPctY + dyPct
+  );
 
-    el.dataset.x = newX;
-    el.dataset.y = newY;
-    el.style.left = newX + '%';
-    el.style.top = newY + '%';
-  };
+  draggingEl.dataset.x = clamped.x.toFixed(2);
+  draggingEl.dataset.y = clamped.y.toFixed(2);
+  draggingEl.style.left = clamped.x + '%';
+  draggingEl.style.top = clamped.y + '%';
+}
 
-  const onEnd = () => {
-    dragging = false;
-    el.classList.remove('dragging');
-  };
+function endDrag() {
+  if (draggingEl) {
+    draggingEl.classList.remove('dragging');
+    draggingEl = null;
+  }
+}
 
-  // Mouse
-  el.addEventListener('mousedown', onStart);
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onEnd);
+window.addEventListener('mousemove', (e) => {
+  if (draggingEl) moveDrag(e.clientX, e.clientY);
+});
+window.addEventListener('mouseup', endDrag);
 
-  // Touch
-  el.addEventListener('touchstart', onStart, { passive: true });
-  window.addEventListener('touchmove', onMove, { passive: true });
-  window.addEventListener('touchend', onEnd);
+window.addEventListener('touchmove', (e) => {
+  if (draggingEl && e.touches[0]) {
+    e.preventDefault();
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: false });
+window.addEventListener('touchend', endDrag);
+window.addEventListener('touchcancel', endDrag);
+
+document.addEventListener('pointerdown', (e) => {
+  const content = e.target.closest('.preview-content-overlay');
+  if (content) {
+    e.preventDefault();
+    startDrag(e.clientX, e.clientY, content);
+  }
+});
+
+/* ============================================================
+   JPG ЭКСПОРТ
+   ============================================================ */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function drawImageCover(ctx, img, x, y, w, h) {
+  const imgRatio = img.width / img.height;
+  const boxRatio = w / h;
+  let sx, sy, sw, sh;
+  if (imgRatio > boxRatio) {
+    sh = img.height;
+    sw = sh * boxRatio;
+    sx = (img.width - sw) / 2;
+    sy = 0;
+  } else {
+    sw = img.width;
+    sh = sw / boxRatio;
+    sx = 0;
+    sy = (img.height - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const paragraphs = text.split('\n');
+  const lines = [];
+  paragraphs.forEach(para => {
+    const words = para.split(' ');
+    let line = '';
+    words.forEach(word => {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+  });
+  return lines;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawSnowOnCanvas(ctx, W, H, intensity) {
+  if (intensity <= 0) return;
+  const count = Math.round(140 * intensity);
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    const r = Math.random() * 3.8 + 1;
+    const alpha = Math.random() * 0.5 + 0.35;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+async function renderPostcardToCanvas(includeText) {
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (e) {}
+  }
+
+  const { name, text, themeId, imageId, layout, darken, opacity, snow, fontScale } = getFormValues();
+  const theme = CONFIG.themes.find(t => t.id === themeId);
+  const image = CONFIG.gallery.find(i => i.id === imageId);
+
+  const CW = 1080;
+  const CH = 1920;
+
+  let bgImg = null;
+  if (image) {
+    try { bgImg = await loadImage(image.src); } catch (e) {}
+  }
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const snowIntensity = snow / 100;
+
+  if (!includeText) {
+    canvas.width = CW;
+    canvas.height = CH;
+    ctx.fillStyle = theme.colors.bg;
+    ctx.fillRect(0, 0, CW, CH);
+    if (bgImg) drawImageCover(ctx, bgImg, 0, 0, CW, CH);
+    if (darken > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${darken / 100})`;
+      ctx.fillRect(0, 0, CW, CH);
+    }
+    drawSnowOnCanvas(ctx, CW, CH, snowIntensity);
+    return canvas;
+  }
+
+  const scale = fontScale / 100;
+  const pad = 42 * scale;
+
+  const headingFont = (px) => `700 ${Math.round(px * scale)}px ${theme.fonts.heading}`;
+  const bodyFont = (px) => `500 ${Math.round(px * scale)}px ${theme.fonts.body}`;
+  const sigFont = (px) => `600 ${Math.round(px * scale)}px ${theme.fonts.heading}`;
+
+  const titleText = `С Новым годом, ${name}!`;
+  const sigText = '🎅 Дед Мороз и Снегурочка';
+
+  if (layout === 'below') {
+    const boxW = 880;
+    ctx.font = headingFont(58);
+    const titleLines = wrapText(ctx, titleText, boxW - pad * 2);
+    const titleLineH = Math.round(68 * scale);
+    const titleH = titleLines.length * titleLineH;
+
+    ctx.font = bodyFont(36);
+    const bodyLines = wrapText(ctx, text, boxW - pad * 2);
+    const bodyLineH = Math.round(50 * scale);
+    const bodyH = bodyLines.length * bodyLineH;
+
+    const sigH = Math.round(44 * scale);
+    const boxH = Math.round(pad * 2 + titleH + 24 + bodyH + 20 + sigH);
+
+    canvas.width = CW;
+    canvas.height = CH + boxH;
+
+    ctx.fillStyle = theme.colors.bg;
+    ctx.fillRect(0, 0, CW, CH + boxH);
+
+    if (bgImg) drawImageCover(ctx, bgImg, 0, 0, CW, CH);
+    if (darken > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${darken / 100})`;
+      ctx.fillRect(0, 0, CW, CH);
+    }
+
+    drawSnowOnCanvas(ctx, CW, CH, snowIntensity);
+
+    const blockBg = hexToRgba(theme.colors.card, opacity / 100);
+    ctx.fillStyle = blockBg;
+    ctx.fillRect(0, CH, CW, boxH);
+
+    ctx.fillStyle = theme.colors.accent;
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(0, CH, CW, 4);
+    ctx.globalAlpha = 1;
+
+    let cy = CH + pad;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    ctx.font = headingFont(58);
+    ctx.fillStyle = theme.colors.accent;
+    titleLines.forEach(line => {
+      ctx.fillText(line, CW / 2, cy);
+      cy += titleLineH;
+    });
+
+    cy += 24;
+
+    ctx.font = bodyFont(36);
+    ctx.fillStyle = theme.colors.text;
+    bodyLines.forEach(line => {
+      ctx.fillText(line, CW / 2, cy);
+      cy += bodyLineH;
+    });
+
+    cy += 20;
+
+    ctx.font = sigFont(34);
+    ctx.fillStyle = theme.colors.accent;
+    ctx.fillText(sigText, CW / 2, cy);
+
+  } else {
+    canvas.width = CW;
+    canvas.height = CH;
+    ctx.fillStyle = theme.colors.bg;
+    ctx.fillRect(0, 0, CW, CH);
+    if (bgImg) drawImageCover(ctx, bgImg, 0, 0, CW, CH);
+    if (darken > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${darken / 100})`;
+      ctx.fillRect(0, 0, CW, CH);
+    }
+
+    drawSnowOnCanvas(ctx, CW, CH, snowIntensity);
+
+    const overlayEl = document.querySelector('.preview-content-overlay');
+    const posX = overlayEl ? (parseFloat(overlayEl.dataset.x) || 50) : 50;
+    const posY = overlayEl ? (parseFloat(overlayEl.dataset.y) || 50) : 50;
+
+    const boxW = 700;
+    ctx.font = headingFont(56);
+    const titleLines = wrapText(ctx, titleText, boxW - pad * 2);
+    const titleLineH = Math.round(66 * scale);
+    const titleH = titleLines.length * titleLineH;
+
+    ctx.font = bodyFont(35);
+    const bodyLines = wrapText(ctx, text, boxW - pad * 2);
+    const bodyLineH = Math.round(48 * scale);
+    const bodyH = bodyLines.length * bodyLineH;
+
+    const sigH = Math.round(42 * scale);
+    const boxH = Math.round(pad * 2 + titleH + 20 + bodyH + 18 + sigH);
+
+    const cx = (posX / 100) * CW;
+    const cyCenter = (posY / 100) * CH;
+    const bx = cx - boxW / 2;
+    const by = cyCenter - boxH / 2;
+
+    const blockBg = hexToRgba(theme.colors.card, opacity / 100);
+    ctx.fillStyle = blockBg;
+    roundRect(ctx, bx, by, boxW, boxH, 36);
+    ctx.fill();
+
+    ctx.strokeStyle = theme.colors.border;
+    ctx.lineWidth = 3;
+    roundRect(ctx, bx, by, boxW, boxH, 36);
+    ctx.stroke();
+
+    let ty = by + pad;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    ctx.font = headingFont(56);
+    ctx.fillStyle = theme.colors.accent;
+    titleLines.forEach(line => {
+      ctx.fillText(line, cx, ty);
+      ty += titleLineH;
+    });
+
+    ty += 20;
+
+    ctx.font = bodyFont(35);
+    ctx.fillStyle = theme.colors.text;
+    bodyLines.forEach(line => {
+      ctx.fillText(line, cx, ty);
+      ty += bodyLineH;
+    });
+
+    ty += 18;
+
+    ctx.font = sigFont(33);
+    ctx.fillStyle = theme.colors.accent;
+    ctx.fillText(sigText, cx, ty);
+  }
+
+  return canvas;
+}
+
+async function downloadJPG(includeText = true) {
+  try {
+    showToast('⏳ Готовим картинку...');
+    const canvas = await renderPostcardToCanvas(includeText);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        showToast('⚠️ Не удалось создать JPG');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const { name } = getFormValues();
+      const safeName = name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '-').toLowerCase();
+      a.download = includeText ? `открытка-${safeName}.jpg` : `фон-${safeName}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('✅ JPG скачан!');
+    }, 'image/jpeg', 0.92);
+  } catch (err) {
+    console.error(err);
+    showToast('⚠️ Ошибка при создании JPG');
+  }
 }
 
 /* ============================================================
-   ГЕНЕРАТОР ФИНАЛЬНОГО HTML
+   HTML ЭКСПОРТ
    ============================================================ */
 function generateHTML() {
-  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
+  const { name, text, themeId, imageId, layout, music, darken, opacity, snow, cardSize, fontScale } = getFormValues();
   const theme = CONFIG.themes.find(t => t.id === themeId);
   const image = CONFIG.gallery.find(i => i.id === imageId);
   const imageUrl = image ? new URL(image.src, window.location.href).href : '';
 
-  // Читаем позицию блока из превью
-  let posX = CONFIG.defaults.posX, posY = CONFIG.defaults.posY;
-  const contentEl = document.querySelector('.preview-content');
-  if (contentEl) {
-    posX = parseFloat(contentEl.dataset.x) || 50;
-    posY = parseFloat(contentEl.dataset.y) || 50;
+  let posX = CONFIG.defaults.posX;
+  let posY = CONFIG.defaults.posY;
+  const overlayEl = document.querySelector('.preview-content-overlay');
+  if (overlayEl) {
+    posX = parseFloat(overlayEl.dataset.x) || 50;
+    posY = parseFloat(overlayEl.dataset.y) || 50;
   }
 
-  const hexToRgba = (hex, alpha) => {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  };
   const contentBg = hexToRgba(theme.colors.card, opacity / 100);
+  const scale = fontScale / 100;
+  const snowIntensity = snow / 100;
+
+  const snowCanvasHtml = snow > 0 ? `<canvas class="snow-canvas"></canvas>` : '';
+
+  const snowScript = snow > 0 ? `
+<script>
+(function(){
+  const canvas = document.querySelector('.snow-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const stage = canvas.parentElement;
+  function resize(){
+    const rect = stage.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  const intensity = ${snowIntensity};
+  const count = Math.round(90 * intensity);
+  const particles = [];
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: Math.random() * stage.clientWidth,
+      y: Math.random() * stage.clientHeight,
+      r: Math.random() * 2.2 + 0.6,
+      d: Math.random() * 0.8 + 0.35,
+      vx: (Math.random() - 0.5) * 0.35,
+      opacity: Math.random() * 0.55 + 0.35,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  function frame(now){
+    const cw = stage.clientWidth;
+    const ch = stage.clientHeight;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#ffffff';
+    particles.forEach(p => {
+      p.y += p.d;
+      p.x += p.vx + Math.sin((now / 1000) * 0.8 + p.phase) * 0.25;
+      if(p.y > ch + 5){ p.y = -5; p.x = Math.random() * cw; }
+      if(p.x > cw + 5) p.x = -5;
+      if(p.x < -5) p.x = cw + 5;
+      ctx.globalAlpha = p.opacity;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+<\/script>` : '';
 
   const musicScript = music ? `
 <script>
@@ -719,6 +1293,19 @@ function generateHTML() {
 })();
 <\/script>` : '';
 
+  const isBelow = layout === 'below';
+
+  const contentBlockHtml = `
+    <div class="ornament">❄ ✦ ❄</div>
+    <h1>С Новым годом,<br>${escapeHtml(name)}!</h1>
+    <p>${escapeHtml(text)}</p>
+    <div class="signature">🎅 Дед Мороз и Снегурочка</div>
+  `;
+
+  const cardStyle = isBelow
+    ? `width: min(94vw, ${Math.min(cardSize, 440)}px); border-radius: 24px; overflow: hidden;`
+    : `width: min(94vw, 430px); aspect-ratio: 9 / 16; max-height: 90vh; border-radius: 24px; overflow: hidden;`;
+
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -736,21 +1323,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  line-height: 1.7;
+  padding: 16px;
+  line-height: 1.65;
 }
 .card {
-  max-width: 600px;
-  width: 100%;
-  min-height: 80vh;
-  border-radius: 24px;
-  overflow: hidden;
+  ${cardStyle}
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
   border: 1px solid ${theme.colors.border};
+  background: ${theme.colors.card};
+}
+.image-stage {
+  position: relative;
+  width: 100%;
+  ${isBelow ? 'aspect-ratio: 9 / 16;' : 'height: 100%;'}
+  overflow: hidden;
 }
 .card-bg {
   position: absolute;
@@ -766,86 +1353,108 @@ body {
   opacity: ${darken / 100};
   z-index: 1;
 }
-.card-content {
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.content-overlay {
   position: absolute;
   left: ${posX}%;
   top: ${posY}%;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: 3;
+  width: min(84%, 290px);
   background: ${contentBg};
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 20px;
-  padding: 30px 26px;
+  padding: 22px 16px;
   text-align: center;
-  max-width: 85%;
   border: 1px solid ${theme.colors.border};
+  overflow-wrap: break-word;
+}
+.content-below {
+  width: 100%;
+  padding: 24px 20px;
+  text-align: center;
+  background: ${contentBg};
+  border-top: 1px solid ${theme.colors.border};
+  overflow-wrap: break-word;
 }
 h1 {
   font-family: ${theme.fonts.heading};
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  color: ${theme.colors.accent};
-  margin-bottom: 14px;
-  line-height: 1.2;
-}
-p {
-  font-size: 1.05rem;
-  color: ${theme.colors.text};
-  white-space: pre-line;
-  margin-bottom: 18px;
-}
-.ornament {
-  font-size: 1.2rem;
-  letter-spacing: 0.6em;
+  font-size: ${isBelow ? 1.5 * scale : 1.25 * scale}rem;
   color: ${theme.colors.accent};
   margin-bottom: 12px;
+  line-height: 1.25;
+}
+p {
+  font-size: ${isBelow ? 1.05 * scale : 0.9 * scale}rem;
+  color: ${theme.colors.text};
+  white-space: pre-line;
+  margin-bottom: 14px;
+  line-height: 1.55;
+}
+.ornament {
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  color: ${theme.colors.accent};
+  margin-bottom: 10px;
 }
 .signature {
   font-family: ${theme.fonts.heading};
-  font-size: 1.1rem;
+  font-size: ${1.05 * scale}rem;
   color: ${theme.colors.accent};
-  margin-top: 16px;
+  margin-top: 12px;
 }
 #music-btn {
   position: fixed;
-  top: 20px; right: 20px;
-  width: 50px; height: 50px;
+  top: 18px; right: 18px;
+  width: 48px; height: 48px;
   border-radius: 50%;
   border: 1px solid ${theme.colors.border};
   background: ${theme.colors.card};
-  font-size: 20px;
+  font-size: 19px;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
   z-index: 10;
   transition: transform 0.2s;
 }
 #music-btn:hover { transform: scale(1.1); }
-@media (max-width: 600px) {
-  .card { min-height: 70vh; }
-  .card-content { padding: 20px 16px; max-width: 92%; }
-  p { font-size: 0.98rem; }
-}
 </style>
 </head>
 <body>
 <button id="music-btn" title="Музыка">🔇</button>
 <div class="card">
-  <img class="card-bg" src="${imageUrl}" alt="" onerror="this.style.display='none'">
-  <div class="bg-darken"></div>
-  <div class="card-content">
-    <div class="ornament">❄ ✦ ❄</div>
-    <h1>С Новым годом,<br>${escapeHtml(name)}!</h1>
-    <p>${escapeHtml(text)}</p>
-    <div class="signature">🎅 Дед Мороз и Снегурочка</div>
+  ${isBelow ? `
+  <div class="image-stage">
+    <img class="card-bg" src="${imageUrl}" alt="" onerror="this.style.display='none'">
+    <div class="bg-darken"></div>
+    ${snowCanvasHtml}
   </div>
+  <div class="content-below">
+    ${contentBlockHtml}
+  </div>
+  ` : `
+  <div class="image-stage">
+    <img class="card-bg" src="${imageUrl}" alt="" onerror="this.style.display='none'">
+    <div class="bg-darken"></div>
+    ${snowCanvasHtml}
+    <div class="content-overlay">
+      ${contentBlockHtml}
+    </div>
+  </div>
+  `}
 </div>
+${snowScript}
 ${musicScript}
 </body>
 </html>`;
 }
 
-/* ============================================================
-   ЭКСПОРТ
-   ============================================================ */
 function downloadHTML() {
   const html = generateHTML();
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -858,20 +1467,23 @@ function downloadHTML() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast('✅ Файл скачан!');
+  showToast('✅ HTML-файл скачан!');
 }
 
 function copyLink() {
-  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
-  const contentEl = document.querySelector('.preview-content');
-  const posX = contentEl ? (parseFloat(contentEl.dataset.x) || 50) : 50;
-  const posY = contentEl ? (parseFloat(contentEl.dataset.y) || 50) : 50;
+  const { name, text, themeId, imageId, layout, music, darken, opacity, snow, cardSize, fontScale } = getFormValues();
+  const overlayEl = document.querySelector('.preview-content-overlay');
+  const posX = overlayEl ? (parseFloat(overlayEl.dataset.x) || 50) : 50;
+  const posY = overlayEl ? (parseFloat(overlayEl.dataset.y) || 50) : 50;
 
   const params = new URLSearchParams({
     name, text, theme: themeId, image: imageId,
-    music: music ? '1' : '0',
+    layout, music: music ? '1' : '0',
     darken: String(darken),
     opacity: String(opacity),
+    snow: String(snow),
+    size: String(cardSize),
+    fscale: String(fontScale),
     x: String(posX.toFixed(1)),
     y: String(posY.toFixed(1))
   });
@@ -879,7 +1491,7 @@ function copyLink() {
   navigator.clipboard.writeText(url).then(() => {
     showToast('🔗 Ссылка скопирована!');
   }).catch(() => {
-    showToast('⚠️ Не удалось скопировать. Скопируйте вручную: ' + url);
+    showToast('⚠️ Не удалось скопировать: ' + url);
   });
 }
 
@@ -892,13 +1504,14 @@ function copyCode() {
   });
 }
 
-/* ============================================================
-   ЗАГРУЗКА ИЗ URL
-   ============================================================ */
 function loadFromURL() {
   const params = new URLSearchParams(window.location.search);
   if (params.has('name')) document.getElementById('inp-name').value = params.get('name');
   if (params.has('text')) document.getElementById('inp-text').value = params.get('text');
+  if (params.has('layout')) {
+    const el = document.querySelector(`input[name="layout"][value="${params.get('layout')}"]`);
+    if (el) el.checked = true;
+  }
   if (params.has('theme')) {
     const el = document.querySelector(`input[name="theme"][value="${params.get('theme')}"]`);
     if (el) el.checked = true;
@@ -916,19 +1529,30 @@ function loadFromURL() {
     document.getElementById('val-darken').textContent = v + '%';
   }
   if (params.has('opacity')) {
-    const v = Math.max(0, Math.min(100, parseInt(params.get('opacity'), 10) || 75));
+    const v = Math.max(0, Math.min(100, parseInt(params.get('opacity'), 10) || 85));
     document.getElementById('inp-opacity').value = v;
     document.getElementById('val-opacity').textContent = v + '%';
+  }
+  if (params.has('snow')) {
+    const v = Math.max(0, Math.min(100, parseInt(params.get('snow'), 10) || 60));
+    document.getElementById('inp-snow').value = v;
+    document.getElementById('val-snow').textContent = v + '%';
+  }
+  if (params.has('size')) {
+    const v = Math.max(240, Math.min(440, parseInt(params.get('size'), 10) || 320));
+    document.getElementById('inp-card-size').value = v;
+    document.getElementById('val-card-size').textContent = v + 'px';
+  }
+  if (params.has('fscale')) {
+    const v = Math.max(80, Math.min(130, parseInt(params.get('fscale'), 10) || 100));
+    document.getElementById('inp-font-scale').value = v;
+    document.getElementById('val-font-scale').textContent = v + '%';
   }
   if (params.has('x')) CONFIG.defaults.posX = parseFloat(params.get('x')) || 50;
   if (params.has('y')) CONFIG.defaults.posY = parseFloat(params.get('y')) || 50;
 }
 
-/* ============================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ============================================================ */
 function init() {
-  // Автоподключение 33 картинок из папки img/
   for (let i = 1; i <= 33; i++) {
     CONFIG.gallery.push({
       id: `new-year-${i}`,
@@ -937,16 +1561,21 @@ function init() {
     });
   }
 
-  // 1. Заполняем дефолтные значения
   document.getElementById('inp-name').value = CONFIG.defaults.name;
   document.getElementById('inp-text').value = CONFIG.defaults.text;
   document.getElementById('inp-music').checked = CONFIG.defaults.music;
   document.getElementById('inp-darken').value = CONFIG.defaults.darken;
   document.getElementById('inp-opacity').value = CONFIG.defaults.opacity;
+  document.getElementById('inp-snow').value = CONFIG.defaults.snow;
+  document.getElementById('inp-card-size').value = CONFIG.defaults.cardSize;
+  document.getElementById('inp-font-scale').value = CONFIG.defaults.fontScale;
+
   document.getElementById('val-darken').textContent = CONFIG.defaults.darken + '%';
   document.getElementById('val-opacity').textContent = CONFIG.defaults.opacity + '%';
+  document.getElementById('val-snow').textContent = CONFIG.defaults.snow + '%';
+  document.getElementById('val-card-size').textContent = CONFIG.defaults.cardSize + 'px';
+  document.getElementById('val-font-scale').textContent = CONFIG.defaults.fontScale + '%';
 
-  // 2. Рендерим темы
   const themesList = document.getElementById('themes-list');
   CONFIG.themes.forEach(theme => {
     const div = document.createElement('div');
@@ -959,7 +1588,6 @@ function init() {
     themesList.appendChild(div);
   });
 
-  // 3. Рендерим галерею (ВСЕ картинки)
   const galleryList = document.getElementById('gallery-list');
   CONFIG.gallery.forEach(image => {
     const div = document.createElement('div');
@@ -974,16 +1602,12 @@ function init() {
     galleryList.appendChild(div);
   });
 
-  // 4. Читаем URL-параметры (если есть)
   loadFromURL();
 
-  // 5. Слушатели — обновляют превью
-  const textInputs = ['inp-name', 'inp-text', 'inp-music'];
-  textInputs.forEach(id => {
+  ['inp-name', 'inp-text', 'inp-music'].forEach(id => {
     document.getElementById(id).addEventListener('input', () => updatePreview(true));
   });
 
-  // Слайдеры (тёмный фон, прозрачность)
   document.getElementById('inp-darken').addEventListener('input', (e) => {
     document.getElementById('val-darken').textContent = e.target.value + '%';
     updatePreview(true);
@@ -992,8 +1616,19 @@ function init() {
     document.getElementById('val-opacity').textContent = e.target.value + '%';
     updatePreview(true);
   });
+  document.getElementById('inp-snow').addEventListener('input', (e) => {
+    document.getElementById('val-snow').textContent = e.target.value + '%';
+    updatePreview(true);
+  });
+  document.getElementById('inp-card-size').addEventListener('input', (e) => {
+    document.getElementById('val-card-size').textContent = e.target.value + 'px';
+    updatePreview(true);
+  });
+  document.getElementById('inp-font-scale').addEventListener('input', (e) => {
+    document.getElementById('val-font-scale').textContent = e.target.value + '%';
+    updatePreview(true);
+  });
 
-  // Кнопка сброса позиции
   document.getElementById('btn-reset-pos').addEventListener('click', () => {
     CONFIG.defaults.posX = 50;
     CONFIG.defaults.posY = 50;
@@ -1001,7 +1636,9 @@ function init() {
     showToast('↩️ Позиция сброшена');
   });
 
-  // Темы и картинки
+  document.querySelectorAll('input[name="layout"]').forEach(el => {
+    el.addEventListener('change', () => updatePreview(false));
+  });
   document.querySelectorAll('input[name="theme"]').forEach(el => {
     el.addEventListener('change', () => updatePreview(true));
   });
@@ -1009,12 +1646,12 @@ function init() {
     el.addEventListener('change', () => updatePreview(true));
   });
 
-  // Кнопки экспорта
+  document.getElementById('btn-jpg').addEventListener('click', () => downloadJPG(true));
+  document.getElementById('btn-jpg-bg').addEventListener('click', () => downloadJPG(false));
   document.getElementById('btn-download').addEventListener('click', downloadHTML);
   document.getElementById('btn-link').addEventListener('click', copyLink);
   document.getElementById('btn-code').addEventListener('click', copyCode);
 
-  // Первый рендер
   updatePreview(false);
 }
 
