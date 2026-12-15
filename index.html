@@ -18,7 +18,6 @@ body {
   line-height: 1.6;
 }
 
-/* ===== ШАПКА ===== */
 .app-header {
   text-align: center;
   padding: 40px 20px 20px;
@@ -35,7 +34,6 @@ body {
   font-style: italic;
 }
 
-/* ===== ОСНОВНОЙ БЛОК ===== */
 .app-main {
   max-width: 1300px;
   margin: 0 auto;
@@ -45,7 +43,6 @@ body {
   gap: 24px;
 }
 
-/* ===== ПАНЕЛИ ===== */
 .panel {
   background: #24243e;
   border-radius: 16px;
@@ -59,7 +56,6 @@ body {
   margin-bottom: 16px;
 }
 
-/* ===== ФОРМА ===== */
 .field { margin-bottom: 18px; }
 .field label {
   display: block;
@@ -99,7 +95,43 @@ body {
   cursor: pointer;
 }
 
-/* ===== ТЕМЫ ===== */
+/* Слайдеры */
+.slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #c0c0d0;
+  margin-bottom: 6px;
+}
+.slider-row .value {
+  color: #c0a0ff;
+  font-weight: 700;
+}
+.field input[type="range"] {
+  width: 100%;
+  accent-color: #c0a0ff;
+  height: 6px;
+  cursor: pointer;
+}
+.reset-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #3a3a5e;
+  color: #f0f0fa;
+  border: 1px solid #5a5a8e;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.reset-btn:hover {
+  background: #4a4a7e;
+  border-color: #c0a0ff;
+}
+
+/* Темы */
 .themes-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -127,12 +159,17 @@ body {
   font-weight: 600;
 }
 
-/* ===== ГАЛЕРЕЯ ===== */
+/* Галерея с прокруткой */
 .gallery-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 6px;
 }
+.gallery-list::-webkit-scrollbar { width: 6px; }
+.gallery-list::-webkit-scrollbar-thumb { background: #3a3a5e; border-radius: 3px; }
 .gallery-option { position: relative; }
 .gallery-option input {
   position: absolute; opacity: 0; pointer-events: none;
@@ -157,7 +194,7 @@ body {
   box-shadow: 0 0 0 3px rgba(192, 160, 255, 0.3);
 }
 
-/* ===== ПРЕВЬЮ ===== */
+/* Превью */
 .preview-panel {
   display: flex;
   flex-direction: column;
@@ -170,55 +207,92 @@ body {
   overflow: hidden;
   position: relative;
   margin-bottom: 16px;
+  user-select: none;
 }
 
 .card-preview {
   width: 100%; height: 100%;
   min-height: 550px;
-  padding: 40px 30px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 .card-preview .preview-bg {
   position: absolute;
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  opacity: 0.35;
   z-index: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
-.card-preview .preview-content {
-  position: relative;
+.card-preview .bg-darken {
+  position: absolute;
+  inset: 0;
+  background: #000;
   z-index: 1;
-  background: rgba(10, 10, 26, 0.75);
-  backdrop-filter: blur(8px);
-  border-radius: 20px;
-  padding: 36px 30px;
-  max-width: 90%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
+
+/* Перетаскиваемый блок контента */
+.preview-content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  border-radius: 20px;
+  padding: 30px 26px;
+  max-width: 85%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: grab;
+  text-align: center;
+  transition: box-shadow 0.2s;
+  touch-action: none;
+}
+.preview-content:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.preview-content.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.drag-hint {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: #c0a0ff;
+  background: rgba(10, 10, 26, 0.85);
+  padding: 3px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
 .card-preview h3 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 16px;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin-bottom: 14px;
   line-height: 1.2;
 }
 .card-preview p {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-top: 8px;
   white-space: pre-line;
 }
 .card-preview .music-icon {
   display: inline-block;
-  margin-top: 16px;
-  font-size: 1.6rem;
+  margin-top: 14px;
+  font-size: 1.5rem;
 }
 
-/* ===== КНОПКИ ===== */
+/* Кнопки экспорта */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -250,7 +324,7 @@ body {
   background: linear-gradient(135deg, #d0b0ff, #ffe040);
 }
 
-/* ===== ТОСТ (уведомление) ===== */
+/* Тост */
 .toast {
   position: fixed;
   bottom: 30px;
@@ -273,21 +347,16 @@ body {
   opacity: 1;
 }
 
-/* ===== МОБИЛКА ===== */
 @media (max-width: 900px) {
   .app-main { grid-template-columns: 1fr; }
-  .preview-container { min-height: 400px; }
-  .card-preview { min-height: 400px; padding: 24px 16px; }
-  .gallery-list { grid-template-columns: repeat(4, 1fr); }
+  .preview-container { min-height: 450px; }
+  .card-preview { min-height: 450px; }
 }
 @media (max-width: 500px) {
-  .gallery-list { grid-template-columns: repeat(3, 1fr); }
   .themes-list { grid-template-columns: 1fr; }
   .actions { flex-direction: column; }
   .action-btn { width: 100%; }
-  .card-preview .preview-content { padding: 24px 18px; }
-  .card-preview h3 { font-size: 1.4rem; }
-  .card-preview p { font-size: 1rem; }
+  .preview-content { padding: 20px 16px; max-width: 92%; }
 }
 </style>
 </head>
@@ -311,7 +380,7 @@ body {
 
     <div class="field">
       <label for="inp-text">✍️ Поздравление</label>
-      <textarea id="inp-text" rows="4" maxlength="400" placeholder="Пусть этот год принесёт..."></textarea>
+      <textarea id="inp-text" rows="4" maxlength="400"></textarea>
     </div>
 
     <div class="field">
@@ -324,6 +393,26 @@ body {
       <div id="gallery-list" class="gallery-list"></div>
     </div>
 
+    <div class="field">
+      <div class="slider-row">
+        <label for="inp-darken">🌑 Затемнение фона</label>
+        <span class="value" id="val-darken">0%</span>
+      </div>
+      <input type="range" id="inp-darken" min="0" max="80" value="0" step="1">
+    </div>
+
+    <div class="field">
+      <div class="slider-row">
+        <label for="inp-opacity">👻 Прозрачность блока</label>
+        <span class="value" id="val-opacity">75%</span>
+      </div>
+      <input type="range" id="inp-opacity" min="0" max="100" value="75" step="1">
+    </div>
+
+    <div class="field">
+      <button class="reset-btn" id="btn-reset-pos">↩️ Сбросить позицию блока</button>
+    </div>
+
     <div class="field field-checkbox">
       <label>
         <input type="checkbox" id="inp-music" checked>
@@ -334,7 +423,7 @@ body {
 
   <!-- ПРАВАЯ ПАНЕЛЬ: ПРЕВЬЮ -->
   <section class="panel preview-panel">
-    <h2>Превью</h2>
+    <h2>Превью <span style="font-size:0.75rem;color:#a8b0d0;font-weight:400;">(блок можно перетаскивать)</span></h2>
     <div id="preview" class="preview-container"></div>
     <div class="actions">
       <button id="btn-download" class="action-btn primary">📥 Скачать HTML</button>
@@ -399,14 +488,23 @@ const CONFIG = {
     }
   ],
 
-  gallery: [],
+  // Старые 3 картинки (если они лежат в img/)
+  gallery: [
+    { id: 'forest', src: 'img/forest.jpeg', label: 'Зимний лес' },
+    { id: 'snowman', src: 'img/snowman.jpeg', label: 'Снеговик' },
+    { id: 'house', src: 'img/house.jpeg', label: 'Сказочный домик' }
+  ],
 
   defaults: {
     name: 'Дорогой друг',
     text: 'Пусть этот год принесёт тепло, уют и много поводов для радости. Пусть рядом будут близкие, а каждый день — маленькое чудо. 🎄',
     theme: 'winter-tale',
-    image: 'forest',
-    music: true
+    image: 'new-year-1',
+    music: true,
+    darken: 0,       // затемнение картинки, %
+    opacity: 75,     // прозрачность блока, %
+    posX: 50,        // позиция блока по X (%), центр = 50
+    posY: 50         // позиция блока по Y (%), центр = 50
   }
 };
 
@@ -421,31 +519,64 @@ function showToast(message) {
   window._toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
 function getFormValues() {
   return {
     name: document.getElementById('inp-name').value.trim() || CONFIG.defaults.name,
     text: document.getElementById('inp-text').value.trim() || CONFIG.defaults.text,
     themeId: document.querySelector('input[name="theme"]:checked').value,
     imageId: document.querySelector('input[name="image"]:checked').value,
-    music: document.getElementById('inp-music').checked
+    music: document.getElementById('inp-music').checked,
+    darken: parseInt(document.getElementById('inp-darken').value, 10),
+    opacity: parseInt(document.getElementById('inp-opacity').value, 10),
+    posX: CONFIG.defaults.posX, // будем хранить в data-атрибутах
+    posY: CONFIG.defaults.posY
   };
 }
 
 /* ============================================================
-   ПРЕВЬЮ
+   ПРЕВЬЮ (обновление)
    ============================================================ */
-function updatePreview() {
-  const { name, text, themeId, imageId, music } = getFormValues();
+function updatePreview(keepPosition = true) {
+  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
   const theme = CONFIG.themes.find(t => t.id === themeId);
   const image = CONFIG.gallery.find(i => i.id === imageId);
 
   const preview = document.getElementById('preview');
-  preview.style.background = theme.colors.bg;
+
+  // Сохраняем текущую позицию блока, если она есть
+  let curX = CONFIG.defaults.posX, curY = CONFIG.defaults.posY;
+  const oldContent = preview.querySelector('.preview-content');
+  if (oldContent && keepPosition) {
+    curX = parseFloat(oldContent.dataset.x) || 50;
+    curY = parseFloat(oldContent.dataset.y) || 50;
+  }
+
+  const hexToRgba = (hex, alpha) => {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  };
+
+  const contentBg = hexToRgba(theme.colors.card, opacity / 100);
 
   preview.innerHTML = `
     <div class="card-preview" style="color:${theme.colors.text}; font-family:${theme.fonts.body}">
-      <img class="preview-bg" src="${image.src}" alt="${image.label}" onerror="this.style.display='none'">
-      <div class="preview-content">
+      <img class="preview-bg" src="${image ? image.src : ''}" alt="" onerror="this.style.display='none'">
+      <div class="bg-darken" style="opacity:${darken / 100}"></div>
+      <div class="preview-content"
+           data-x="${curX}" data-y="${curY}"
+           style="left:${curX}%; top:${curY}%; transform:translate(-50%, -50%);
+                  background:${contentBg};
+                  border-color:${theme.colors.border};
+                  backdrop-filter:blur(8px);">
+        <div class="drag-hint">✥ тащи меня</div>
         <h3 style="color:${theme.colors.accent}; font-family:${theme.fonts.heading}">
           С Новым годом,<br>${escapeHtml(name)}!
         </h3>
@@ -454,22 +585,94 @@ function updatePreview() {
       </div>
     </div>
   `;
+
+  // Инициализируем перетаскивание для нового блока
+  initDrag();
 }
 
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, ch => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
+/* ============================================================
+   ПЕРЕТАСКИВАНИЕ
+   ============================================================ */
+function initDrag() {
+  const el = document.querySelector('.preview-content');
+  if (!el) return;
+
+  let dragging = false;
+  let startX = 0, startY = 0;
+  let startLeftPct = 50, startTopPct = 50;
+
+  const onStart = (e) => {
+    dragging = true;
+    el.classList.add('dragging');
+    const pt = e.touches ? e.touches[0] : e;
+    startX = pt.clientX;
+    startY = pt.clientY;
+    startLeftPct = parseFloat(el.dataset.x) || 50;
+    startTopPct = parseFloat(el.dataset.y) || 50;
+  };
+
+  const onMove = (e) => {
+    if (!dragging) return;
+    const pt = e.touches ? e.touches[0] : e;
+    const preview = document.getElementById('preview');
+    const rect = preview.getBoundingClientRect();
+
+    const dxPct = ((pt.clientX - startX) / rect.width) * 100;
+    const dyPct = ((pt.clientY - startY) / rect.height) * 100;
+
+    let newX = startLeftPct + dxPct;
+    let newY = startTopPct + dyPct;
+
+    // Ограничим в пределах 10..90%, чтобы блок не улетел за край
+    newX = Math.max(10, Math.min(90, newX));
+    newY = Math.max(10, Math.min(90, newY));
+
+    el.dataset.x = newX;
+    el.dataset.y = newY;
+    el.style.left = newX + '%';
+    el.style.top = newY + '%';
+  };
+
+  const onEnd = () => {
+    dragging = false;
+    el.classList.remove('dragging');
+  };
+
+  // Mouse
+  el.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+
+  // Touch
+  el.addEventListener('touchstart', onStart, { passive: true });
+  window.addEventListener('touchmove', onMove, { passive: true });
+  window.addEventListener('touchend', onEnd);
 }
 
 /* ============================================================
    ГЕНЕРАТОР ФИНАЛЬНОГО HTML
    ============================================================ */
 function generateHTML() {
-  const { name, text, themeId, imageId, music } = getFormValues();
+  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
   const theme = CONFIG.themes.find(t => t.id === themeId);
   const image = CONFIG.gallery.find(i => i.id === imageId);
-  const imageUrl = new URL(image.src, window.location.href).href;
+  const imageUrl = image ? new URL(image.src, window.location.href).href : '';
+
+  // Читаем позицию блока из превью
+  let posX = CONFIG.defaults.posX, posY = CONFIG.defaults.posY;
+  const contentEl = document.querySelector('.preview-content');
+  if (contentEl) {
+    posX = parseFloat(contentEl.dataset.x) || 50;
+    posY = parseFloat(contentEl.dataset.y) || 50;
+  }
+
+  const hexToRgba = (hex, alpha) => {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  };
+  const contentBg = hexToRgba(theme.colors.card, opacity / 100);
 
   const musicScript = music ? `
 <script>
@@ -537,50 +740,70 @@ body {
   line-height: 1.7;
 }
 .card {
-  max-width: 700px;
+  max-width: 600px;
   width: 100%;
-  background: ${theme.colors.card};
+  min-height: 80vh;
   border-radius: 24px;
-  padding: 48px 36px;
-  text-align: center;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 20px 60px rgba(0,0,0,0.4);
   border: 1px solid ${theme.colors.border};
-  position: relative;
-  overflow: hidden;
 }
 .card-bg {
   position: absolute;
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  opacity: 0.25;
   z-index: 0;
 }
-.card-content { position: relative; z-index: 1; }
+.bg-darken {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: ${darken / 100};
+  z-index: 1;
+}
+.card-content {
+  position: absolute;
+  left: ${posX}%;
+  top: ${posY}%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: ${contentBg};
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 30px 26px;
+  text-align: center;
+  max-width: 85%;
+  border: 1px solid ${theme.colors.border};
+}
 h1 {
   font-family: ${theme.fonts.heading};
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
   color: ${theme.colors.accent};
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   line-height: 1.2;
 }
 p {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: ${theme.colors.text};
   white-space: pre-line;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .ornament {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   letter-spacing: 0.6em;
   color: ${theme.colors.accent};
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .signature {
   font-family: ${theme.fonts.heading};
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: ${theme.colors.accent};
-  margin-top: 24px;
+  margin-top: 16px;
 }
 #music-btn {
   position: fixed;
@@ -597,8 +820,9 @@ p {
 }
 #music-btn:hover { transform: scale(1.1); }
 @media (max-width: 600px) {
-  .card { padding: 32px 20px; }
-  p { font-size: 1.05rem; }
+  .card { min-height: 70vh; }
+  .card-content { padding: 20px 16px; max-width: 92%; }
+  p { font-size: 0.98rem; }
 }
 </style>
 </head>
@@ -606,6 +830,7 @@ p {
 <button id="music-btn" title="Музыка">🔇</button>
 <div class="card">
   <img class="card-bg" src="${imageUrl}" alt="" onerror="this.style.display='none'">
+  <div class="bg-darken"></div>
   <div class="card-content">
     <div class="ornament">❄ ✦ ❄</div>
     <h1>С Новым годом,<br>${escapeHtml(name)}!</h1>
@@ -637,9 +862,18 @@ function downloadHTML() {
 }
 
 function copyLink() {
-  const { name, text, themeId, imageId, music } = getFormValues();
+  const { name, text, themeId, imageId, music, darken, opacity } = getFormValues();
+  const contentEl = document.querySelector('.preview-content');
+  const posX = contentEl ? (parseFloat(contentEl.dataset.x) || 50) : 50;
+  const posY = contentEl ? (parseFloat(contentEl.dataset.y) || 50) : 50;
+
   const params = new URLSearchParams({
-    name, text, theme: themeId, image: imageId, music: music ? '1' : '0'
+    name, text, theme: themeId, image: imageId,
+    music: music ? '1' : '0',
+    darken: String(darken),
+    opacity: String(opacity),
+    x: String(posX.toFixed(1)),
+    y: String(posY.toFixed(1))
   });
   const url = `${window.location.origin}${window.location.pathname}?${params}`;
   navigator.clipboard.writeText(url).then(() => {
@@ -676,13 +910,25 @@ function loadFromURL() {
   if (params.has('music')) {
     document.getElementById('inp-music').checked = params.get('music') === '1';
   }
+  if (params.has('darken')) {
+    const v = Math.max(0, Math.min(80, parseInt(params.get('darken'), 10) || 0));
+    document.getElementById('inp-darken').value = v;
+    document.getElementById('val-darken').textContent = v + '%';
+  }
+  if (params.has('opacity')) {
+    const v = Math.max(0, Math.min(100, parseInt(params.get('opacity'), 10) || 75));
+    document.getElementById('inp-opacity').value = v;
+    document.getElementById('val-opacity').textContent = v + '%';
+  }
+  if (params.has('x')) CONFIG.defaults.posX = parseFloat(params.get('x')) || 50;
+  if (params.has('y')) CONFIG.defaults.posY = parseFloat(params.get('y')) || 50;
 }
 
 /* ============================================================
    ИНИЦИАЛИЗАЦИЯ
    ============================================================ */
 function init() {
-    // Автоподключение 33 картинок из папки img/
+  // Автоподключение 33 картинок из папки img/
   for (let i = 1; i <= 33; i++) {
     CONFIG.gallery.push({
       id: `new-year-${i}`,
@@ -690,10 +936,15 @@ function init() {
       label: `Открытка ${i}`
     });
   }
+
   // 1. Заполняем дефолтные значения
   document.getElementById('inp-name').value = CONFIG.defaults.name;
   document.getElementById('inp-text').value = CONFIG.defaults.text;
   document.getElementById('inp-music').checked = CONFIG.defaults.music;
+  document.getElementById('inp-darken').value = CONFIG.defaults.darken;
+  document.getElementById('inp-opacity').value = CONFIG.defaults.opacity;
+  document.getElementById('val-darken').textContent = CONFIG.defaults.darken + '%';
+  document.getElementById('val-opacity').textContent = CONFIG.defaults.opacity + '%';
 
   // 2. Рендерим темы
   const themesList = document.getElementById('themes-list');
@@ -708,7 +959,7 @@ function init() {
     themesList.appendChild(div);
   });
 
-  // 3. Рендерим галерею
+  // 3. Рендерим галерею (ВСЕ картинки)
   const galleryList = document.getElementById('gallery-list');
   CONFIG.gallery.forEach(image => {
     const div = document.createElement('div');
@@ -727,23 +978,44 @@ function init() {
   loadFromURL();
 
   // 5. Слушатели — обновляют превью
-  document.getElementById('inp-name').addEventListener('input', updatePreview);
-  document.getElementById('inp-text').addEventListener('input', updatePreview);
-  document.getElementById('inp-music').addEventListener('change', updatePreview);
-  document.querySelectorAll('input[name="theme"]').forEach(el => {
-    el.addEventListener('change', updatePreview);
-  });
-  document.querySelectorAll('input[name="image"]').forEach(el => {
-    el.addEventListener('change', updatePreview);
+  const textInputs = ['inp-name', 'inp-text', 'inp-music'];
+  textInputs.forEach(id => {
+    document.getElementById(id).addEventListener('input', () => updatePreview(true));
   });
 
-  // 6. Кнопки экспорта
+  // Слайдеры (тёмный фон, прозрачность)
+  document.getElementById('inp-darken').addEventListener('input', (e) => {
+    document.getElementById('val-darken').textContent = e.target.value + '%';
+    updatePreview(true);
+  });
+  document.getElementById('inp-opacity').addEventListener('input', (e) => {
+    document.getElementById('val-opacity').textContent = e.target.value + '%';
+    updatePreview(true);
+  });
+
+  // Кнопка сброса позиции
+  document.getElementById('btn-reset-pos').addEventListener('click', () => {
+    CONFIG.defaults.posX = 50;
+    CONFIG.defaults.posY = 50;
+    updatePreview(false);
+    showToast('↩️ Позиция сброшена');
+  });
+
+  // Темы и картинки
+  document.querySelectorAll('input[name="theme"]').forEach(el => {
+    el.addEventListener('change', () => updatePreview(true));
+  });
+  document.querySelectorAll('input[name="image"]').forEach(el => {
+    el.addEventListener('change', () => updatePreview(true));
+  });
+
+  // Кнопки экспорта
   document.getElementById('btn-download').addEventListener('click', downloadHTML);
   document.getElementById('btn-link').addEventListener('click', copyLink);
   document.getElementById('btn-code').addEventListener('click', copyCode);
 
-  // 7. Первый рендер
-  updatePreview();
+  // Первый рендер
+  updatePreview(false);
 }
 
 document.addEventListener('DOMContentLoaded', init);
