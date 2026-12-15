@@ -686,6 +686,14 @@ function loadFromURL() {
    ИНИЦИАЛИЗАЦИЯ
    ============================================================ */
 function init() {
+    // Автоподключение 33 картинок из папки img/
+  for (let i = 1; i <= 33; i++) {
+    CONFIG.gallery.push({
+      id: `new-year-${i}`,
+      src: `img/new-year-${i}.jpeg`,
+      label: `Открытка ${i}`
+    });
+  }
   // 1. Заполняем дефолтные значения
   document.getElementById('inp-name').value = CONFIG.defaults.name;
   document.getElementById('inp-text').value = CONFIG.defaults.text;
